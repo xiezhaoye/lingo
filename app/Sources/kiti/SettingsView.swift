@@ -222,6 +222,7 @@ struct SettingsView: View {
         SGroup(title: "取词行为") {
             SRow(label: "自动取词", hint: "关闭后选中文字不再弹出", first: true) { KSwitch(on: $s.autoPick) }
             SRow(label: "选中句子自动翻译", hint: "关闭时先显示“翻译”胶囊，点击后才请求") { KSwitch(on: $s.autoSentence) }
+            SRow(label: "忽略界面文字", hint: "滑选窗口标题、菜单栏、App 名称等界面文字时不取词、不翻译") { KSwitch(on: $s.skipChrome) }
             SRow(label: "在这些 App 中不取词", hint: "Bundle ID，每行一个") {
                 TextEditor(text: $s.blacklist).font(.system(size: 11.5, design: .monospaced)).scrollContentBackground(.hidden)
                     .frame(width: 220, height: 50).background(T.field, in: RoundedRectangle(cornerRadius: 6))
@@ -360,6 +361,7 @@ struct SettingsView: View {
             SRow(label: "关闭主窗口时退出 lingo", hint: "关闭时：窗口左上角红点关闭后整个 lingo 退出；默认不退出，继续留在菜单栏") { KSwitch(on: $s.quitOnClose) }
             SRow(label: "在 Dock 中显示", hint: "默认不显示，只留菜单栏图标") { KSwitch(on: $s.showInDock) }
             SRow(label: "取词诊断", hint: "其他 App 里划词没反应时点这里：显示辅助功能授权状态和最近几次划选的处理结果") { KBtn(title: "查看…") { delegate.menuDiag() } }
+            SRow(label: "取词日志", hint: "排查取词问题时打开：每次划选的判定细节写到 Application Support/kiti/pick.log（不记选中的文字）") { KSwitch(on: $s.debugPick) }
             SRow(label: "界面大小", hint: "立即生效；也可在 lingo 窗口里按 ⌥＋ / ⌥－（或 ⌘＋ / ⌘－）缩放，⌥0 恢复 100%") { KPopup(sel: $s.uiScale, items: ScaleSync.labels) }
         }
         SGroup(title: "历史记录") {

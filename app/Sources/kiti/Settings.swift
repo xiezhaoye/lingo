@@ -91,6 +91,8 @@ final class AppSettings: ObservableObject {
 
     @Published var autoPick: Bool { didSet { d.set(autoPick, forKey: "autoPick"); onChange?() } }
     @Published var autoSentence: Bool { didSet { d.set(autoSentence, forKey: "autoSentence") } }
+    @Published var skipChrome: Bool { didSet { d.set(skipChrome, forKey: "skipChrome") } }
+    @Published var debugPick: Bool { didSet { d.set(debugPick, forKey: "debugPick") } }
     @Published var provider: Provider { didSet { d.set(provider.rawValue, forKey: "provider") } }
     @Published var otherLang: String { didSet { d.set(otherLang, forKey: "otherLang") } }
     @Published var voiceEN: String { didSet { d.set(voiceEN, forKey: "voiceEN") } }
@@ -140,6 +142,8 @@ final class AppSettings: ObservableObject {
     init() {
         autoPick = d.object(forKey: "autoPick") as? Bool ?? true
         autoSentence = d.bool(forKey: "autoSentence")
+        skipChrome = d.object(forKey: "skipChrome") as? Bool ?? true
+        debugPick = d.bool(forKey: "debugPick")
         provider = Provider(rawValue: d.string(forKey: "provider") ?? "") ?? .magpie
         direction = Direction(rawValue: d.string(forKey: "direction2") ?? "") ?? .auto
         otherLang = d.string(forKey: "otherLang") ?? "en"

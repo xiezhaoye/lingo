@@ -289,6 +289,26 @@ if CommandLine.arguments.count > 2, CommandLine.arguments[1] == "--dump" {
     exit(0)
 }
 
+if CommandLine.arguments.count > 1, CommandLine.arguments[1] == "--probe" {
+    // 诊断：打印最前面 App 焦点元素对选区的判断，以及某个屏幕点（Cocoa 坐标）是不是界面区域
+    MainActor.assumeIsolated {
+        _ = NSApplication.shared
+        if let p = SelectionReader.probe() {
+            print("app:", p.appName ?? "?")
+            print("roles:", p.roles.joined(separator: " ← "))
+            print("window:", p.windowTitle ?? "-", "editable:", p.editable)
+            print("text:", String((p.text ?? "-").prefix(60)))
+            print("reason:", p.chromeReason() ?? "（正文，正常取词）")
+        } else {
+            print("没有焦点元素（辅助功能未授权？）")
+        }
+        if CommandLine.arguments.count > 3, let x = Double(CommandLine.arguments[2]), let y = Double(CommandLine.arguments[3]) {
+            print("hit(\(x),\(y)):", SelectionReader.chromeReason(at: NSPoint(x: x, y: y)) ?? "（不是界面区域）")
+        }
+    }
+    exit(0)
+}
+
 if CommandLine.arguments.count > 1, CommandLine.arguments[1] == "--wintest" {
     MainActor.assumeIsolated {
         _ = NSApplication.shared
