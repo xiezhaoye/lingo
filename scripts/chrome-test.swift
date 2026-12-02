@@ -128,19 +128,20 @@ guard let te = NSWorkspace.shared.runningApplications.first(where: { $0.bundleId
     print("NO_TEXTEDIT  请先打开 TextEdit"); exit(2)
 }
 let teAX = AXUIElementCreateApplication(te.processIdentifier)
-guard let wins = axCopy(teAX, kAXWindowsAttribute) as? [AXUIElement], let win = wins.first else {
-    print("NO_WINDOW  TextEdit 没有窗口"); exit(2)
-}
-AXUIElementPerformAction(win, kAXRaiseAction as CFString)
-AXUIElementSetAttributeValue(win, kAXMainAttribute as CFString, kCFBooleanTrue)
-
 func findTextArea(_ el: AXUIElement, _ depth: Int = 0) -> AXUIElement? {
     if (axString(el, kAXRoleAttribute) ?? "") == "AXTextArea" { return el }
     guard depth < 8, let kids = axCopy(el, kAXChildrenAttribute) as? [AXUIElement] else { return nil }
     for k in kids { if let r = findTextArea(k, depth + 1) { return r } }
     return nil
 }
-guard let area = findTextArea(win) else { print("NO_TEXTAREA  找不到文本区域"); exit(2) }
+// TextEdit 可能开着好几个窗口（包括打开对话框），挑带文本区的那个
+var picked: (window: AXUIElement, area: AXUIElement)?
+for w in (axCopy(teAX, kAXWindowsAttribute) as? [AXUIElement] ?? []) {
+    if let a = findTextArea(w) { picked = (w, a); break }
+}
+guard let (win, area) = picked else { print("NO_TEXTAREA  TextEdit 里找不到文本区域"); exit(2) }
+AXUIElementPerformAction(win, kAXRaiseAction as CFString)
+AXUIElementSetAttributeValue(win, kAXMainAttribute as CFString, kCFBooleanTrue)
 
 AXUIElementSetAttributeValue(area, kAXValueAttribute as CFString, body as CFTypeRef)
 usleep(300_000)
