@@ -85,8 +85,8 @@ enum QuickQuery {
     private static func preview(_ text: String) {
         guard let rect = panel?.frame else { return }
         let pop = PopoverController.shared
-        if pop.isVisible && pop.model.kind == .translate && pop.model.text == text { return }
-        pop.showTranslation(text: text, below: rect, returnHook: false)
+        if pop.isVisible && pop.model.text == text { return }
+        pop.show(text: text, below: rect, returnHook: false)
     }
 
     static func commit(_ text: String) {
@@ -100,12 +100,12 @@ enum QuickQuery {
             return
         }
         let pop = PopoverController.shared
-        if pop.isVisible && pop.model.kind == .translate && pop.model.text == t {
+        if pop.isVisible && pop.model.text == t {
             pop.enableReturnHook()
         } else if let rect = rect {
-            pop.showTranslation(text: t, below: rect, returnHook: true)
+            pop.show(text: t, below: rect, returnHook: true)
         } else {
-            pop.showTranslation(text: t, at: NSEvent.mouseLocation)
+            pop.show(text: t, at: NSEvent.mouseLocation)
         }
     }
 }

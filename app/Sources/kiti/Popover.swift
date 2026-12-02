@@ -43,6 +43,14 @@ final class PopoverController {
 
     // MARK: show
     func show(text: String, at mouse: NSPoint) {
+        show(text: text, near: mouse, below: nil, returnHook: true, forceTranslateSentence: false)
+    }
+
+    func show(text: String, below rect: NSRect, returnHook: Bool = true) {
+        show(text: text, near: .zero, below: rect, returnHook: returnHook, forceTranslateSentence: true)
+    }
+
+    private func show(text: String, near mouse: NSPoint, below rect: NSRect?, returnHook: Bool, forceTranslateSentence: Bool) {
         let isWord = text.range(of: #"^[A-Za-z][A-Za-z'’\-]{0,40}$"#, options: .regularExpression) != nil
             || (LocalDictionary.isCJK(text) && text.count <= 4)
         cancel()
@@ -54,14 +62,14 @@ final class PopoverController {
                 MainModel.shared.addHistory(e.headword)
                 if settings.autoSpeak { Speech.shared.speak(e.headword, lang: settings.autoSpeakAccent) }
             }
-        } else if settings.autoSentence {
+        } else if forceTranslateSentence || settings.autoSentence {
             model.kind = .translate
             run(skipCache: false)
         } else {
             model.kind = .capsule
         }
-        present(near: mouse)
-        updateReturnHook()
+        present(near: mouse, below: rect)
+        if returnHook { updateReturnHook() } else { HotKeys.shared.setReturnHook(nil) }
     }
 
     /// Return: capsule → translate; word / translation → open in the main window.
