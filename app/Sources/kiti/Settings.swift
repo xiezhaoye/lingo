@@ -224,7 +224,7 @@ final class AppUpdater: ObservableObject {
     @Published var state: State = .idle
 
     var currentVersion: String {
-        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.1.3"
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.1.4"
     }
 
     var currentBuild: String {

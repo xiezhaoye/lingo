@@ -1,7 +1,7 @@
 <p align="center"><img src="app/Resources/dock-icon.png?v=20261031" width="88" alt="Lingo"></p>
 <h1 align="center">Lingo</h1>
 <p align="center">查词快一点，阅读少一次打断。<br>轻量的 macOS 原生菜单栏词典与翻译工具。</p>
-<p align="center"><a href="https://lingo.xiezhaoye.site/">官网</a> · <a href="https://kiti-dl.xiezhaoye.site/lingo-0.1.3-macos-arm64.zip">下载 lingo 0.1.3（约 1.4 MB）</a> · <a href="https://github.com/xiezhaoye/lingo/releases/latest">GitHub Releases</a> · <a href="https://github.com/xiezhaoye/lingo/issues">问题反馈</a></p>
+<p align="center"><a href="https://lingo.xiezhaoye.site/">官网</a> · <a href="https://kiti-dl.xiezhaoye.site/lingo-0.1.4-macos-arm64.zip">下载 lingo 0.1.4（约 1.4 MB）</a> · <a href="https://github.com/xiezhaoye/lingo/releases/latest">GitHub Releases</a> · <a href="https://github.com/xiezhaoye/lingo/issues">问题反馈</a></p>
 
 ![lingo 主窗口：本机词典、独立美英音标、释义与例句](landing/assets/lingo-main.jpg)
 
@@ -10,6 +10,8 @@
 单词直接查询 macOS 本机系统词典，无需联网，也不消耗大模型额度。在浏览器、PDF 或聊天窗口中选中文字，释义浮层出现在鼠标旁，不抢焦点；支持美音／英音、例句和继续双击查词。系统词典需已安装对应词典数据。
 
 全局快捷键随时可用：`⌥D` 开关自动取词，`⌥Q` 快速查询，`⌥空格` 打开主窗口。均可在设置中修改。
+
+画面上的界面文字不参与取词：划选窗口标题、菜单栏、工具栏或 App 名称时不会弹浮层，拖动窗口标题栏也不会把上一次的选区重新读出来。这条过滤默认开着，可在设置 → 快捷键 → 取词行为里关掉。
 
 <img src="landing/assets/lingo-popover.jpg" width="440" alt="本机查词浮层，显示 rationale 的音标、释义和例句">
 
@@ -51,7 +53,7 @@
 
 ## 安装
 
-要求 macOS 13+、Apple Silicon。[下载 lingo 0.1.3](https://kiti-dl.xiezhaoye.site/lingo-0.1.3-macos-arm64.zip)，或前往 [GitHub Releases](https://github.com/xiezhaoye/lingo/releases/latest)。解压后将 **lingo.app** 拖入“应用程序”。
+要求 macOS 13+、Apple Silicon。[下载 lingo 0.1.4](https://kiti-dl.xiezhaoye.site/lingo-0.1.4-macos-arm64.zip)，或前往 [GitHub Releases](https://github.com/xiezhaoye/lingo/releases/latest)。解压后将 **lingo.app** 拖入“应用程序”。
 
 安装包未经 Apple 公证：若提示无法验证开发者，在“系统设置 → 隐私与安全性”选择“仍要打开”。首次使用需在“辅助功能”里允许 lingo，用来读取其他 App 中选中的文字。已有 kiti 用户的历史、钥匙串和应用标识保持兼容。
 
@@ -85,7 +87,8 @@ SwiftPM 工程，无第三方包依赖。分发包为 Apple Silicon；其他架�
 
 ## 更多信息
 
-- [0.1.3 发布记录](docs/release-0.1.3.md)：版本变化与安装包校验值。
+- [0.1.4 发布记录](docs/release-0.1.4.md)：界面文字不取词、拖动窗口误触发修复与安装包校验值。
+- [0.1.3 发布记录](docs/release-0.1.3.md)：快速查询浮层翻译、检查更新与查词自动发音。
 - `app/`：应用源码和构建脚本。
 - `landing/`：产品官网和公开演示截图。
 
